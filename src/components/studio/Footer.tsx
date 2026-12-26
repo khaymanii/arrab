@@ -2,7 +2,6 @@ import Link from "next/link";
 
 import type { StudioProfile } from "@/lib/content/schema";
 import { ARCHIVE_LINKS, ROOMS } from "@/lib/rooms";
-import { StudioMark } from "./StudioMark";
 
 const STUDIO_LINKS = [
   { label: "About the studio", href: "/about" },
@@ -114,16 +113,14 @@ export function Footer({ profile }: { profile: StudioProfile }) {
         </div>
 
         <div className="mt-8 flex items-end justify-between gap-4 overflow-hidden border-t border-paper/10 pt-6">
-          <span className="flex shrink-0 items-center gap-2 pb-2">
-            <StudioMark className="h-4 w-4 text-signal" />
-          </span>
+          <span className="flex shrink-0 items-center gap-2 pb-2"></span>
           <span
             aria-hidden="true"
-            className="pointer-events-none select-none whitespace-nowrap pb-2 text-[clamp(4.5rem,21vw,19rem)] font-semibold uppercase leading-[0.78] tracking-[-0.075em] text-paper"
+            className="pointer-events-none select-none whitespace-nowrap pb-2 text-[clamp(4.5rem,21vw,19rem)] font-semibold  leading-[0.78] tracking-[-0.075em] text-paper"
           >
             arrab
           </span>
-          <span className="shrink-0 pb-2 text-right font-mono text-[0.55rem] uppercase leading-relaxed tracking-[0.12em] text-paper/35">
+          <span className="shrink-0 pb-2 text-right font-mono text-[0.55rem] leading-relaxed tracking-[0.12em] text-paper/35">
             One studio
             <br />
             Three rooms

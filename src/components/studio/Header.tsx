@@ -8,7 +8,6 @@ import { AnimatePresence, motion } from "motion/react";
 import type { StudioProfile } from "@/lib/content/schema";
 import { ARCHIVE_LINKS, NAV_LINKS } from "@/lib/rooms";
 import { cn } from "@/lib/utils";
-import { StudioMark } from "./StudioMark";
 
 function isActive(pathname: string, href: string): boolean {
   if (href === "/") return pathname === "/";
@@ -171,7 +170,6 @@ export function Header({ profile }: { profile: StudioProfile }) {
           >
             <div className="wrap flex h-16 items-center justify-between border-b border-line">
               <span className="flex items-center gap-2.5">
-                <StudioMark className="h-3.75 w-3.75 text-signal" />
                 <span className="text-[1.15rem] font-semibold leading-none tracking-[-0.055em]">
                   arrab
                 </span>
