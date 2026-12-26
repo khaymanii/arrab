@@ -119,7 +119,6 @@ export const NAV_LINKS = [
   { label: "Technology", href: "/technology" },
   { label: "Fashion", href: "/fashion" },
   { label: "Music", href: "/music" },
-  { label: "Journal", href: "/journal" },
   { label: "Archive", href: "/archive" },
   { label: "About", href: "/about" },
 ];

@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 
 import { ArchiveNav } from "@/components/studio/ArchiveNav";
-import { FilterableGrid, type FilterableItem } from "@/components/studio/Filterable";
+import {
+  FilterableGrid,
+  type FilterableItem,
+} from "@/components/studio/Filterable";
 import { PageHeader, SectionHeading } from "@/components/studio/Section";
 import { ideaCard } from "@/lib/cards";
 import { getPublishedIdeas } from "@/lib/content/queries";
@@ -15,9 +18,16 @@ export const metadata: Metadata = {
   alternates: { canonical: "/ideas" },
   openGraph: {
     title: "Ideas & Experiments — Arrab",
-    description: "Early concepts, prototypes and open questions from across the studio.",
+    description:
+      "Early concepts, prototypes and open questions from across the studio.",
     url: "/ideas",
-    images: [{ url: "/api/og?title=Ideas%20%26%20Experiments&label=Open%20files&kind=studio", width: 1200, height: 630 }],
+    images: [
+      {
+        url: "/api/og?title=Ideas%20%26%20Experiments&label=Open%20files&kind=studio",
+        width: 1200,
+        height: 630,
+      },
+    ],
   },
 };
 
@@ -60,9 +70,16 @@ export default async function IdeasPage() {
       <section className="wrap pt-10 sm:pt-14">
         <div className="grid gap-px border border-line bg-line sm:grid-cols-4 lg:grid-cols-7">
           {stageCounts.map(({ stage, count }) => (
-            <div key={stage} className="flex min-h-[6.5rem] flex-col justify-between bg-paper p-3.5">
-              <span className="eyebrow-sm text-ink-3">{STAGE_LABELS[stage]}</span>
-              <span className="font-mono text-2xl tabular-nums text-ink">{String(count).padStart(2, "0")}</span>
+            <div
+              key={stage}
+              className="flex min-h-26 flex-col justify-between bg-paper p-3.5"
+            >
+              <span className="eyebrow-sm text-ink-3">
+                {STAGE_LABELS[stage]}
+              </span>
+              <span className="font-mono text-2xl tabular-nums text-ink">
+                {String(count).padStart(2, "0")}
+              </span>
             </div>
           ))}
         </div>
@@ -95,7 +112,9 @@ export default async function IdeasPage() {
             {IDEA_STAGES.map((stage) => (
               <div key={stage} className="border-t border-line pt-3">
                 <p className="eyebrow-sm text-signal">{STAGE_LABELS[stage]}</p>
-                <p className="mt-2 text-[0.8rem] leading-relaxed text-ink-3">{STAGE_NOTES[stage]}</p>
+                <p className="mt-2 text-[0.8rem] leading-relaxed text-ink-3">
+                  {STAGE_NOTES[stage]}
+                </p>
               </div>
             ))}
           </div>

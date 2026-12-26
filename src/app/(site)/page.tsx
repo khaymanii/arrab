@@ -13,14 +13,21 @@ import { cn } from "@/lib/utils";
 
 export default async function HomePage() {
   const data = await getHomeData();
-  const { profile, featured, projects, ideas, articles, collaborations, achievements } = data;
+  const {
+    profile,
+    featured,
+    projects,
+    ideas,
+    articles,
+    collaborations,
+    achievements,
+  } = data;
   const lead = featured[0];
   const secondary = featured.slice(1, 3);
   const hasRecognition = collaborations.length > 0 || achievements.length > 0;
 
   return (
     <div>
-      {/* Opening — the studio wordmark */}
       <section className="relative overflow-hidden border-b border-line">
         <div className="wrap pt-7 sm:pt-9">
           <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-b border-line pb-4">
@@ -28,12 +35,16 @@ export default async function HomePage() {
               <span className="status-dot text-signal" aria-hidden="true" />
               Independent creative technology studio
             </p>
-            <p className="eyebrow-sm text-ink-3">Vol. 01 — Three rooms, one archive</p>
-            <p className="eyebrow-sm hidden text-ink-3 md:block">Open for collaborations</p>
+            <p className="eyebrow-sm text-ink-3">
+              Vol. 01 — Three rooms, one archive
+            </p>
+            <p className="eyebrow-sm hidden text-ink-3 md:block">
+              Open for collaborations
+            </p>
           </div>
 
           <div className="relative mt-6 sm:mt-8">
-            <h1 className="-ml-[0.045em] whitespace-nowrap text-[clamp(4.9rem,25vw,25rem)] font-semibold uppercase leading-[0.72] tracking-[-0.075em] text-ink">
+            <h1 className="ml-[-0.045em] whitespace-nowrap text-[clamp(4.9rem,25vw,25rem)] font-semibold uppercase leading-[0.72] tracking-[-0.075em] text-ink">
               Arrab
               <span className="text-signal">.</span>
             </h1>
@@ -42,8 +53,12 @@ export default async function HomePage() {
                 Ideas don&rsquo;t need to stay in one discipline.
               </p>
               <div className="md:col-span-4 md:col-start-9">
-                <p className="max-w-sm text-[0.9rem] leading-relaxed text-ink-2">{profile.positioning}</p>
-                <p className="mt-3 max-w-sm text-[0.82rem] leading-relaxed text-ink-3">{profile.intro}</p>
+                <p className="max-w-sm text-[0.9rem] leading-relaxed text-ink-2">
+                  {profile.positioning}
+                </p>
+                <p className="mt-3 max-w-sm text-[0.82rem] leading-relaxed text-ink-3">
+                  {profile.intro}
+                </p>
                 <div className="mt-6 flex flex-wrap gap-2">
                   <Link href="#rooms" className="btn">
                     Enter the studio
@@ -60,9 +75,18 @@ export default async function HomePage() {
           <dl className="mt-9 grid grid-cols-2 border-t border-line sm:grid-cols-4">
             {[
               { label: "Rooms", value: "03" },
-              { label: "Projects filed", value: String(projects.length).padStart(2, "0") },
-              { label: "Open experiments", value: String(ideas.length).padStart(2, "0") },
-              { label: "Journal entries", value: String(articles.length).padStart(2, "0") },
+              {
+                label: "Projects filed",
+                value: String(projects.length).padStart(2, "0"),
+              },
+              {
+                label: "Open experiments",
+                value: String(ideas.length).padStart(2, "0"),
+              },
+              {
+                label: "Journal entries",
+                value: String(articles.length).padStart(2, "0"),
+              },
             ].map((stat, index) => (
               <div
                 key={stat.label}
@@ -73,7 +97,9 @@ export default async function HomePage() {
                 )}
               >
                 <dt className="eyebrow-sm text-ink-3">{stat.label}</dt>
-                <dd className="font-mono text-sm tabular-nums text-ink">{stat.value}</dd>
+                <dd className="font-mono text-sm tabular-nums text-ink">
+                  {stat.value}
+                </dd>
               </div>
             ))}
           </dl>
@@ -89,7 +115,8 @@ export default async function HomePage() {
             <p className="eyebrow text-ink-3">Studio statement</p>
             <div className="mt-5 hidden h-px w-full bg-line lg:block" />
             <p className="mt-5 max-w-[18rem] text-[0.76rem] leading-relaxed text-ink-3">
-              Arrab is one studio with three rooms and a shared archive. The work moves between them.
+              Arrab is one studio with three rooms and a shared archive. The
+              work moves between them.
             </p>
           </div>
           <div className="lg:col-span-9">
@@ -100,11 +127,16 @@ export default async function HomePage() {
               {profile.philosophy.slice(0, 4).map((item, index) => (
                 <div key={item} className="border-t border-line pt-3">
                   <span className="eyebrow-sm text-signal">0{index + 1}</span>
-                  <p className="mt-2.5 max-w-md text-[0.84rem] leading-relaxed text-ink-3">{item}</p>
+                  <p className="mt-2.5 max-w-md text-[0.84rem] leading-relaxed text-ink-3">
+                    {item}
+                  </p>
                 </div>
               ))}
             </div>
-            <Link href="/about" className="eyebrow-sm arrow-slide mt-9 inline-flex text-ink hover:text-signal">
+            <Link
+              href="/about"
+              className="eyebrow-sm arrow-slide mt-9 inline-flex text-ink hover:text-signal"
+            >
               Read the studio philosophy <span aria-hidden="true">↗</span>
             </Link>
           </div>
@@ -112,7 +144,10 @@ export default async function HomePage() {
       </section>
 
       {/* The three rooms */}
-      <section id="rooms" className="scroll-mt-20 border-y border-ink bg-paper-2">
+      <section
+        id="rooms"
+        className="scroll-mt-20 border-y border-ink bg-paper-2"
+      >
         <div className="wrap pt-12 pb-14 sm:pt-16 sm:pb-20">
           <SectionHeading
             eyebrow="The studio floor"
@@ -124,7 +159,9 @@ export default async function HomePage() {
 
           <div className="mt-8 grid border border-ink md:grid-cols-3">
             {ROOMS.map((room, index) => {
-              const roomProjects = projects.filter((project) => project.discipline === room.key);
+              const roomProjects = projects.filter(
+                (project) => project.discipline === room.key,
+              );
               const latest = roomProjects[0];
 
               return (
@@ -137,17 +174,27 @@ export default async function HomePage() {
                     index > 0 && "border-t md:border-l md:border-t-0",
                   )}
                 >
-                  <div className="flex min-h-[15rem] flex-col justify-between bg-[var(--tone)] p-5 text-[var(--tone-ink)] sm:p-6">
+                  <div className="flex min-h- flex-col justify-between bg-(--tone) p-5 text-(--tone-ink) sm:p-6">
                     <div className="flex items-start justify-between gap-3">
-                      <span className="eyebrow-sm opacity-55">Room {room.index}</span>
-                      <span className="eyebrow-sm opacity-55">{String(roomProjects.length).padStart(2, "0")} files</span>
+                      <span className="eyebrow-sm opacity-55">
+                        Room {room.index}
+                      </span>
+                      <span className="eyebrow-sm opacity-55">
+                        {String(roomProjects.length).padStart(2, "0")} files
+                      </span>
                     </div>
                     <div className="mt-10">
-                      <h3 className="display text-[2.8rem] leading-none sm:text-[3.3rem]">{room.label}</h3>
-                      <p className="mt-2 max-w-[16rem] text-[0.8rem] leading-relaxed opacity-65">{room.tagline}</p>
+                      <h3 className="display text-[2.8rem] leading-none sm:text-[3.3rem]">
+                        {room.label}
+                      </h3>
+                      <p className="mt-2 max-w-[16rem] text-[0.8rem] leading-relaxed opacity-65">
+                        {room.tagline}
+                      </p>
                     </div>
-                    <div className="mt-7 flex items-center justify-between gap-4 border-t border-[var(--tone-line)] pt-3">
-                      <span className="eyebrow-sm truncate opacity-75">{latest ? latest.title : "Room open"}</span>
+                    <div className="mt-7 flex items-center justify-between gap-4 border-t border-(--tone-line) pt-3">
+                      <span className="eyebrow-sm truncate opacity-75">
+                        {latest ? latest.title : "Room open"}
+                      </span>
                       <span
                         aria-hidden="true"
                         className="shrink-0 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
@@ -164,7 +211,7 @@ export default async function HomePage() {
                       alt: `Abstract artwork for the ${room.label} room`,
                       caption: "",
                     }}
-                    className="aspect-[5/4] w-full border-t border-ink"
+                    className="aspect-5/4 w-full border-t border-ink"
                     sizes="(min-width: 768px) 33vw, 100vw"
                   />
                 </Link>
@@ -190,15 +237,23 @@ export default async function HomePage() {
             {secondary.length > 0 ? (
               <div className="mt-12 grid gap-x-6 gap-y-12 sm:grid-cols-2">
                 {secondary.map((project, index) => (
-                  <EntryCard key={project.id} entry={projectCard(project, index + 1)} showTags />
+                  <EntryCard
+                    key={project.id}
+                    entry={projectCard(project, index + 1)}
+                    showTags
+                  />
                 ))}
               </div>
             ) : null}
           </div>
         ) : (
           <div className="mt-10 border border-dashed border-line p-10 text-center">
-            <p className="display text-3xl">The first files are being prepared.</p>
-            <p className="mt-3 text-sm text-ink-3">Projects will appear here as they are published.</p>
+            <p className="display text-3xl">
+              The first files are being prepared.
+            </p>
+            <p className="mt-3 text-sm text-ink-3">
+              Projects will appear here as they are published.
+            </p>
           </div>
         )}
       </section>
@@ -230,48 +285,41 @@ export default async function HomePage() {
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
                       <span className="eyebrow-sm text-ink-3">
-                        {getRoom(idea.discipline).label} / {STAGE_LABELS[idea.stage]}
+                        {getRoom(idea.discipline).label} /{" "}
+                        {STAGE_LABELS[idea.stage]}
                       </span>
-                      <span className="eyebrow-sm text-ink-3">{String(index + 1).padStart(2, "0")}</span>
+                      <span className="eyebrow-sm text-ink-3">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
                     </div>
                     <h3 className="mt-2 font-serif text-[1.45rem] leading-[1.08] tracking-[-0.02em] transition-colors group-hover:text-signal sm:text-[1.65rem]">
                       {idea.title}
                     </h3>
-                    <p className="mt-2 line-clamp-2 max-w-md text-[0.8rem] leading-relaxed text-ink-3">{idea.summary}</p>
+                    <p className="mt-2 line-clamp-2 max-w-md text-[0.8rem] leading-relaxed text-ink-3">
+                      {idea.summary}
+                    </p>
                   </div>
                 </Link>
               ))}
             </div>
           ) : (
             <div className="mt-8 border-t border-line pt-6">
-              <p className="text-sm text-ink-3">The next experiment is still on the table. Check back soon.</p>
+              <p className="text-sm text-ink-3">
+                The next experiment is still on the table. Check back soon.
+              </p>
             </div>
           )}
-        </div>
-      </section>
-
-      {/* Journal */}
-      <section className="wrap py-16 sm:py-24">
-        <SectionHeading
-          eyebrow="Journal"
-          title="Notes from the studio"
-          description="Essays, process notes and observations from across the rooms."
-          href="/journal"
-          linkLabel="Read the journal"
-        />
-        <div className="mt-8">
-          {articles.map((article: Article, index) => (
-            <ListRow key={article.id} entry={articleCard(article, index)} />
-          ))}
         </div>
       </section>
 
       {/* Collaborations & recognition */}
       <section className="wrap pb-16 sm:pb-24">
         <div className="grid border border-ink lg:grid-cols-[1.35fr_1fr]">
-          <div className="flex min-h-[21rem] flex-col justify-between bg-ink p-7 text-paper sm:p-10">
+          <div className="flex min-h-84 flex-col justify-between bg-ink p-7 text-paper sm:p-10">
             <div className="flex items-baseline justify-between gap-4">
-              <p className="eyebrow text-paper/45">Collaborations & recognition</p>
+              <p className="eyebrow text-paper/45">
+                Collaborations & recognition
+              </p>
               <span className="eyebrow-sm text-paper/35">Archive</span>
             </div>
             <div className="mt-10">
@@ -279,16 +327,23 @@ export default async function HomePage() {
                 The studio is <span className="italic text-signal">open.</span>
               </h2>
               <p className="mt-4 max-w-md text-[0.86rem] leading-relaxed text-paper/60">
-                Arrab is building a record of the people, brands and organisations it works with — and the milestones
-                along the way. If your idea crosses rooms, start a conversation.
+                Arrab is building a record of the people, brands and
+                organisations it works with — and the milestones along the way.
+                If your idea crosses rooms, start a conversation.
               </p>
             </div>
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              <a href={`mailto:${profile.email}`} className="btn border-paper bg-paper text-ink hover:border-signal">
+              <a
+                href={`mailto:${profile.email}`}
+                className="btn border-paper bg-paper text-ink hover:border-signal"
+              >
                 Collaborate with Arrab
                 <span aria-hidden="true">↗</span>
               </a>
-              <Link href="/achievements" className="eyebrow-sm link-line text-paper/70 hover:text-paper">
+              <Link
+                href="/achievements"
+                className="eyebrow-sm link-line text-paper/70 hover:text-paper"
+              >
                 Milestones archive
               </Link>
             </div>
@@ -298,24 +353,39 @@ export default async function HomePage() {
             {hasRecognition ? (
               <>
                 {collaborations.slice(0, 1).map((collaboration) => (
-                  <Link key={collaboration.id} href="/collaborations" className="group flex flex-col justify-between p-6">
+                  <Link
+                    key={collaboration.id}
+                    href="/collaborations"
+                    className="group flex flex-col justify-between p-6"
+                  >
                     <span className="eyebrow-sm text-ink-3">Collaboration</span>
                     <span className="mt-3 font-serif text-2xl leading-tight transition-colors group-hover:text-signal">
                       {collaboration.collaborator}
                     </span>
-                    <span className="mt-2 text-xs text-ink-3">{collaboration.title}</span>
+                    <span className="mt-2 text-xs text-ink-3">
+                      {collaboration.title}
+                    </span>
                   </Link>
                 ))}
                 {achievements.slice(0, 1).map((achievement) => (
-                  <Link key={achievement.id} href="/achievements" className="group flex flex-col justify-between p-6">
+                  <Link
+                    key={achievement.id}
+                    href="/achievements"
+                    className="group flex flex-col justify-between p-6"
+                  >
                     <span className="eyebrow-sm text-ink-3">Milestone</span>
                     <span className="mt-3 font-serif text-2xl leading-tight transition-colors group-hover:text-signal">
                       {achievement.title}
                     </span>
-                    <span className="mt-2 text-xs text-ink-3">{formatDate(achievement.date)}</span>
+                    <span className="mt-2 text-xs text-ink-3">
+                      {formatDate(achievement.date)}
+                    </span>
                   </Link>
                 ))}
-                <Link href="/collaborations" className="group flex flex-col justify-between p-6">
+                <Link
+                  href="/collaborations"
+                  className="group flex flex-col justify-between p-6"
+                >
                   <span className="eyebrow-sm text-ink-3">The record</span>
                   <span className="mt-3 font-serif text-2xl leading-tight transition-colors group-hover:text-signal">
                     People & milestones
@@ -327,44 +397,68 @@ export default async function HomePage() {
               </>
             ) : (
               <>
-                <Link href="/collaborations" className="group flex flex-col justify-between p-6">
+                <Link
+                  href="/collaborations"
+                  className="group flex flex-col justify-between p-6"
+                >
                   <div className="flex items-baseline justify-between">
-                    <span className="eyebrow-sm text-ink-3">Collaborations documented</span>
+                    <span className="eyebrow-sm text-ink-3">
+                      Collaborations documented
+                    </span>
                     <span className="eyebrow-sm text-ink-3">00</span>
                   </div>
                   <div className="flex items-end justify-between gap-4">
                     <span className="font-serif text-2xl leading-tight transition-colors group-hover:text-signal">
                       An open record.
                     </span>
-                    <span aria-hidden="true" className="text-ink-3 transition-transform group-hover:translate-x-0.5">
+                    <span
+                      aria-hidden="true"
+                      className="text-ink-3 transition-transform group-hover:translate-x-0.5"
+                    >
                       ↗
                     </span>
                   </div>
                 </Link>
-                <Link href="/achievements" className="group flex flex-col justify-between p-6">
+                <Link
+                  href="/achievements"
+                  className="group flex flex-col justify-between p-6"
+                >
                   <div className="flex items-baseline justify-between">
-                    <span className="eyebrow-sm text-ink-3">Milestones recorded</span>
+                    <span className="eyebrow-sm text-ink-3">
+                      Milestones recorded
+                    </span>
                     <span className="eyebrow-sm text-ink-3">00</span>
                   </div>
                   <div className="flex items-end justify-between gap-4">
                     <span className="font-serif text-2xl leading-tight transition-colors group-hover:text-signal">
                       The record starts here.
                     </span>
-                    <span aria-hidden="true" className="text-ink-3 transition-transform group-hover:translate-x-0.5">
+                    <span
+                      aria-hidden="true"
+                      className="text-ink-3 transition-transform group-hover:translate-x-0.5"
+                    >
                       ↗
                     </span>
                   </div>
                 </Link>
-                <Link href="/archive" className="group flex flex-col justify-between p-6">
+                <Link
+                  href="/archive"
+                  className="group flex flex-col justify-between p-6"
+                >
                   <div className="flex items-baseline justify-between">
-                    <span className="eyebrow-sm text-ink-3">Studio archive</span>
+                    <span className="eyebrow-sm text-ink-3">
+                      Studio archive
+                    </span>
                     <span className="eyebrow-sm text-ink-3">Open</span>
                   </div>
                   <div className="flex items-end justify-between gap-4">
                     <span className="font-serif text-2xl leading-tight transition-colors group-hover:text-signal">
                       Ideas, notes, work in progress.
                     </span>
-                    <span aria-hidden="true" className="text-ink-3 transition-transform group-hover:translate-x-0.5">
+                    <span
+                      aria-hidden="true"
+                      className="text-ink-3 transition-transform group-hover:translate-x-0.5"
+                    >
                       ↗
                     </span>
                   </div>
@@ -379,7 +473,9 @@ export default async function HomePage() {
       <section className="border-t border-ink">
         <div className="wrap py-14 sm:py-20">
           <Link href="/about" className="group grid gap-8 lg:grid-cols-12">
-            <p className="eyebrow text-ink-3 lg:col-span-3">A studio is a place to think out loud</p>
+            <p className="eyebrow text-ink-3 lg:col-span-3">
+              A studio is a place to think out loud
+            </p>
             <div className="lg:col-span-9">
               <p className="display max-w-5xl text-[clamp(2.4rem,6vw,6rem)] leading-[0.98] transition-colors duration-300 group-hover:text-signal">
                 Come in. Stay curious. Look around.

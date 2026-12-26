@@ -17,8 +17,19 @@ function isActive(pathname: string, href: string): boolean {
 
 function SearchIcon({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" className={className}>
-      <circle cx="8.5" cy="8.5" r="5.25" stroke="currentColor" strokeWidth="1.4" />
+    <svg
+      viewBox="0 0 20 20"
+      fill="none"
+      aria-hidden="true"
+      className={className}
+    >
+      <circle
+        cx="8.5"
+        cy="8.5"
+        r="5.25"
+        stroke="currentColor"
+        strokeWidth="1.4"
+      />
       <path d="M12.5 12.5L17 17" stroke="currentColor" strokeWidth="1.4" />
     </svg>
   );
@@ -26,8 +37,17 @@ function SearchIcon({ className }: { className?: string }) {
 
 function ArrowUpRight({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" className={className}>
-      <path d="M4 12L12 4M12 4H5.5M12 4V10.5" stroke="currentColor" strokeWidth="1.3" />
+    <svg
+      viewBox="0 0 16 16"
+      fill="none"
+      aria-hidden="true"
+      className={className}
+    >
+      <path
+        d="M4 12L12 4M12 4H5.5M12 4V10.5"
+        stroke="currentColor"
+        strokeWidth="1.3"
+      />
     </svg>
   );
 }
@@ -64,16 +84,22 @@ export function Header({ profile }: { profile: StudioProfile }) {
   return (
     <>
       <header className="sticky top-0 z-50 border-b border-line/70 bg-paper/90 backdrop-blur-md">
-        <div className="wrap flex h-16 items-center justify-between gap-6 lg:h-[4.5rem]">
-          <Link href="/" className="flex items-center gap-2.5 text-ink" aria-label="Arrab — studio home">
-            <StudioMark className="h-[15px] w-[15px] text-signal" />
-            <span className="text-[1.15rem] font-semibold uppercase leading-none tracking-[-0.055em]">Arrab</span>
-            <span className="mt-px hidden text-[0.6rem] font-medium uppercase leading-none tracking-[0.16em] text-ink-3 sm:block">
-              Creative Technology Studio
+        <div className="wrap flex h-16 items-center justify-between gap-6 lg:h-18">
+          <Link
+            href="/"
+            className="flex items-center gap-2.5 text-ink"
+            aria-label="Arrab — studio home"
+          >
+            <span className="sr-only">Arrab studio</span>
+            <span className="text-[1.15rem] font-semibold leading-none tracking-[-0.055em]">
+              arrab
             </span>
           </Link>
 
-          <nav aria-label="Primary" className="hidden items-center gap-5 lg:flex xl:gap-7">
+          <nav
+            aria-label="Primary"
+            className="hidden items-center gap-5 lg:flex xl:gap-7"
+          >
             {NAV_LINKS.map((link) => {
               const active = isActive(pathname, link.href);
               return (
@@ -88,7 +114,10 @@ export function Header({ profile }: { profile: StudioProfile }) {
                 >
                   {link.label}
                   {active ? (
-                    <span className="absolute -bottom-1 left-0 h-px w-full bg-signal" aria-hidden="true" />
+                    <span
+                      className="absolute -bottom-1 left-0 h-px w-full bg-signal"
+                      aria-hidden="true"
+                    />
                   ) : null}
                 </Link>
               );
@@ -101,7 +130,7 @@ export function Header({ profile }: { profile: StudioProfile }) {
               className="flex h-9 w-9 items-center justify-center border border-line text-ink transition-colors hover:border-ink hover:bg-ink hover:text-paper"
               aria-label="Search the studio"
             >
-              <SearchIcon className="h-[17px] w-[17px]" />
+              <SearchIcon className="h-4.25 w-4.25" />
             </Link>
 
             <button
@@ -113,7 +142,7 @@ export function Header({ profile }: { profile: StudioProfile }) {
               aria-controls="studio-menu"
               aria-label="Open menu"
             >
-              <span className="flex w-4 flex-col gap-[3px]" aria-hidden="true">
+              <span className="flex w-4 flex-col gap-0.75" aria-hidden="true">
                 <span className="h-px w-full bg-current" />
                 <span className="h-px w-full bg-current" />
                 <span className="h-px w-2/3 bg-current" />
@@ -135,15 +164,17 @@ export function Header({ profile }: { profile: StudioProfile }) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.28 }}
-            className="fixed inset-0 z-[70] overflow-y-auto bg-paper"
+            className="fixed inset-0 z-70 overflow-y-auto bg-paper"
             onClick={(event) => {
               if ((event.target as HTMLElement).closest("a")) setOpenPath(null);
             }}
           >
             <div className="wrap flex h-16 items-center justify-between border-b border-line">
               <span className="flex items-center gap-2.5">
-                <StudioMark className="h-[15px] w-[15px] text-signal" />
-                <span className="text-[1.15rem] font-semibold uppercase leading-none tracking-[-0.055em]">Arrab</span>
+                <StudioMark className="h-3.75 w-3.75 text-signal" />
+                <span className="text-[1.15rem] font-semibold leading-none tracking-[-0.055em]">
+                  arrab
+                </span>
               </span>
               <button
                 ref={closeRef}
@@ -155,8 +186,17 @@ export function Header({ profile }: { profile: StudioProfile }) {
                 className="flex h-9 items-center gap-2 border border-line px-3 transition-colors hover:border-ink hover:bg-ink hover:text-paper"
               >
                 <span className="eyebrow-sm">Close</span>
-                <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" aria-hidden="true">
-                  <path d="M3 3l10 10M13 3L3 13" stroke="currentColor" strokeWidth="1.3" />
+                <svg
+                  viewBox="0 0 16 16"
+                  className="h-3.5 w-3.5"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M3 3l10 10M13 3L3 13"
+                    stroke="currentColor"
+                    strokeWidth="1.3"
+                  />
                 </svg>
               </button>
             </div>
@@ -171,7 +211,10 @@ export function Header({ profile }: { profile: StudioProfile }) {
                         key={link.href}
                         initial={{ opacity: 0, y: 14 }}
                         animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 0.05 + index * 0.035, duration: 0.4 }}
+                        transition={{
+                          delay: 0.05 + index * 0.035,
+                          duration: 0.4,
+                        }}
                         className="border-b border-line"
                       >
                         <Link
@@ -187,7 +230,9 @@ export function Header({ profile }: { profile: StudioProfile }) {
                           >
                             {link.label}
                           </span>
-                          <span className="eyebrow-sm text-ink-3">0{index + 1}</span>
+                          <span className="eyebrow-sm text-ink-3">
+                            0{index + 1}
+                          </span>
                         </Link>
                       </motion.li>
                     );
@@ -206,12 +251,17 @@ export function Header({ profile }: { profile: StudioProfile }) {
                   <ul className="mt-4 space-y-4">
                     {ARCHIVE_LINKS.map((link) => (
                       <li key={link.href}>
-                        <Link href={link.href} className="group flex items-start justify-between gap-4">
+                        <Link
+                          href={link.href}
+                          className="group flex items-start justify-between gap-4"
+                        >
                           <span>
                             <span className="block text-[1.05rem] font-medium transition-colors group-hover:text-signal">
                               {link.label}
                             </span>
-                            <span className="mt-0.5 block text-[0.8rem] text-ink-3">{link.description}</span>
+                            <span className="mt-0.5 block text-[0.8rem] text-ink-3">
+                              {link.description}
+                            </span>
                           </span>
                           <ArrowUpRight className="mt-1 h-3.5 w-3.5 shrink-0 text-ink-3 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                         </Link>
@@ -228,8 +278,13 @@ export function Header({ profile }: { profile: StudioProfile }) {
                   >
                     {profile.email}
                   </a>
-                  <p className="mt-2 max-w-xs text-[0.8rem] leading-relaxed text-ink-3">{profile.availability}</p>
-                  <Link href="/search" className="eyebrow-sm mt-6 inline-flex items-center gap-2 text-ink">
+                  <p className="mt-2 max-w-xs text-[0.8rem] leading-relaxed text-ink-3">
+                    {profile.availability}
+                  </p>
+                  <Link
+                    href="/search"
+                    className="eyebrow-sm mt-6 inline-flex items-center gap-2 text-ink"
+                  >
                     <SearchIcon className="h-3.5 w-3.5" /> Search the archive
                   </Link>
                 </div>

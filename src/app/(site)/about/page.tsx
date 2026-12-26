@@ -18,7 +18,13 @@ export const metadata: Metadata = {
     description:
       "An independent creative technology studio exploring ideas across technology, fashion and music.",
     url: "/about",
-    images: [{ url: "/api/og?title=About%20Arrab&label=One%20studio%2C%20three%20rooms&kind=studio", width: 1200, height: 630 }],
+    images: [
+      {
+        url: "/api/og?title=About%20Arrab&label=One%20studio%2C%20three%20rooms&kind=studio",
+        width: 1200,
+        height: 630,
+      },
+    ],
   },
 };
 
@@ -52,7 +58,13 @@ export default async function AboutPage() {
           description: profile.positioning,
           url: absoluteUrl("/"),
           email: profile.email,
-          knowsAbout: ["Technology", "Fashion", "Music", "Creative technology", "Digital design"],
+          knowsAbout: [
+            "Technology",
+            "Fashion",
+            "Music",
+            "Creative technology",
+            "Digital design",
+          ],
           slogan: profile.tagline,
         }}
       />
@@ -78,12 +90,17 @@ export default async function AboutPage() {
             </p>
           </div>
           <div className="lg:col-span-9">
-            <p className="display max-w-4xl text-[clamp(2.2rem,4.6vw,4.4rem)] leading-[1.02]">{profile.statement}</p>
-            <p className="mt-8 max-w-2xl text-[1rem] leading-relaxed text-ink-2">{profile.intro}</p>
+            <p className="display max-w-4xl text-[clamp(2.2rem,4.6vw,4.4rem)] leading-[1.02]">
+              {profile.statement}
+            </p>
+            <p className="mt-8 max-w-2xl text-[1rem] leading-relaxed text-ink-2">
+              {profile.intro}
+            </p>
             <p className="mt-4 max-w-2xl text-[0.92rem] leading-relaxed text-ink-3">
-              Arrab is not built around a single output. It is built around a way of working: follow the idea, use
-              whatever discipline it needs, document the process, and leave the archive open enough for the next person
-              to add to it.
+              Arrab is not built around a single output. It is built around a
+              way of working: follow the idea, use whatever discipline it needs,
+              document the process, and leave the archive open enough for the
+              next person to add to it.
             </p>
           </div>
         </div>
@@ -96,8 +113,14 @@ export default async function AboutPage() {
               <p className="eyebrow text-signal">Arrab is</p>
               <ul className="mt-6">
                 {IS_LIST.map((item) => (
-                  <li key={item} className="flex items-baseline gap-3 border-t border-line py-3 text-[0.9rem] text-ink-2">
-                    <span aria-hidden="true" className="h-1 w-1 shrink-0 bg-signal" />
+                  <li
+                    key={item}
+                    className="flex items-baseline gap-3 border-t border-line py-3 text-[0.9rem] text-ink-2"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="h-1 w-1 shrink-0 bg-signal"
+                    />
                     {item}
                   </li>
                 ))}
@@ -107,8 +130,14 @@ export default async function AboutPage() {
               <p className="eyebrow text-ink-3">Arrab is not</p>
               <ul className="mt-6">
                 {IS_NOT_LIST.map((item) => (
-                  <li key={item} className="flex items-baseline gap-3 border-t border-line py-3 text-[0.9rem] text-ink-3">
-                    <span aria-hidden="true" className="h-px w-2 shrink-0 bg-ink-3" />
+                  <li
+                    key={item}
+                    className="flex items-baseline gap-3 border-t border-line py-3 text-[0.9rem] text-ink-3"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="h-px w-2 shrink-0 bg-ink-3"
+                    />
                     {item}
                   </li>
                 ))}
@@ -122,16 +151,23 @@ export default async function AboutPage() {
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-3">
             <p className="eyebrow text-ink-3">Principles</p>
-            <p className="mt-4 max-w-[17rem] text-[0.8rem] leading-relaxed text-ink-3">
+            <p className="mt-4 max-w-68 text-[0.8rem] leading-relaxed text-ink-3">
               Four working beliefs that shape how the studio makes decisions.
             </p>
           </div>
           <div className="lg:col-span-9">
             <ol>
               {profile.philosophy.map((principle, index) => (
-                <li key={principle} className="grid gap-4 border-t border-line py-7 sm:grid-cols-[4rem_1fr] sm:gap-8">
-                  <span className="font-mono text-[0.68rem] text-signal">0{index + 1}</span>
-                  <p className="display max-w-3xl text-[clamp(1.55rem,3vw,2.5rem)] leading-[1.12]">{principle}</p>
+                <li
+                  key={principle}
+                  className="grid gap-4 border-t border-line py-7 sm:grid-cols-[4rem_1fr] sm:gap-8"
+                >
+                  <span className="font-mono text-[0.68rem] text-signal">
+                    0{index + 1}
+                  </span>
+                  <p className="display max-w-3xl text-[clamp(1.55rem,3vw,2.5rem)] leading-[1.12]">
+                    {principle}
+                  </p>
                 </li>
               ))}
             </ol>
@@ -143,7 +179,10 @@ export default async function AboutPage() {
         <div className="wrap py-12 sm:py-16">
           <div className="flex flex-wrap items-baseline justify-between gap-3">
             <p className="eyebrow text-ink-3">Three rooms, one practice</p>
-            <Link href="/archive" className="eyebrow-sm arrow-slide text-ink hover:text-signal">
+            <Link
+              href="/archive"
+              className="eyebrow-sm arrow-slide text-ink hover:text-signal"
+            >
               Explore the archive <span aria-hidden="true">↗</span>
             </Link>
           </div>
@@ -158,13 +197,19 @@ export default async function AboutPage() {
                     alt: `Abstract artwork for the ${room.label} room`,
                     caption: "",
                   }}
-                  className="aspect-[4/3] w-full border border-line"
+                  className="aspect-4/3 w-full border border-line"
                 />
                 <div className="mt-3 flex items-baseline justify-between border-t border-line pt-2">
-                  <h2 className="font-serif text-2xl transition-colors group-hover:text-signal">{room.label}</h2>
-                  <span className="eyebrow-sm text-ink-3">Room {room.index}</span>
+                  <h2 className="font-serif text-2xl transition-colors group-hover:text-signal">
+                    {room.label}
+                  </h2>
+                  <span className="eyebrow-sm text-ink-3">
+                    Room {room.index}
+                  </span>
                 </div>
-                <p className="mt-2 text-[0.8rem] leading-relaxed text-ink-3">{room.tagline}</p>
+                <p className="mt-2 text-[0.8rem] leading-relaxed text-ink-3">
+                  {room.tagline}
+                </p>
               </Link>
             ))}
           </div>
@@ -179,17 +224,33 @@ export default async function AboutPage() {
           <div className="lg:col-span-9">
             <div className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
               {[
-                ["Make", "Start with a prototype, not a proposal. The fastest way to understand an idea is to build a rough version of it."],
-                ["Document", "Record the references, decisions and dead ends. The archive is part of the work, not marketing for it."],
-                ["Connect", "Let projects, essays and experiments reference each other. The interesting work usually sits between disciplines."],
-                ["Open", "Keep the structure open to collaborators. A studio grows by hosting other people's ideas, not by owning every room."],
+                [
+                  "Make",
+                  "Start with a prototype, not a proposal. The fastest way to understand an idea is to build a rough version of it.",
+                ],
+                [
+                  "Document",
+                  "Record the references, decisions and dead ends. The archive is part of the work, not marketing for it.",
+                ],
+                [
+                  "Connect",
+                  "Let projects, essays and experiments reference each other. The interesting work usually sits between disciplines.",
+                ],
+                [
+                  "Open",
+                  "Keep the structure open to collaborators. A studio grows by hosting other people's ideas, not by owning every room.",
+                ],
               ].map(([title, description], index) => (
                 <div key={title} className="border-t border-line pt-4">
                   <div className="flex items-baseline justify-between">
                     <h3 className="font-serif text-2xl">{title}</h3>
-                    <span className="font-mono text-[0.58rem] text-ink-3">0{index + 1}</span>
+                    <span className="font-mono text-[0.58rem] text-ink-3">
+                      0{index + 1}
+                    </span>
                   </div>
-                  <p className="mt-2 max-w-sm text-[0.82rem] leading-relaxed text-ink-3">{description}</p>
+                  <p className="mt-2 max-w-sm text-[0.82rem] leading-relaxed text-ink-3">
+                    {description}
+                  </p>
                 </div>
               ))}
             </div>
@@ -197,7 +258,10 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      <section id="contact" className="scroll-mt-24 border-t border-ink bg-ink text-paper">
+      <section
+        id="contact"
+        className="scroll-mt-24 border-t border-ink bg-ink text-paper"
+      >
         <div className="wrap py-12 sm:py-16">
           <div className="grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:gap-20">
             <div>
@@ -205,7 +269,9 @@ export default async function AboutPage() {
               <h2 className="display mt-5 max-w-2xl text-[clamp(2.6rem,5.5vw,5rem)]">
                 Bring a question. Leave with a direction.
               </h2>
-              <p className="mt-5 max-w-md text-[0.9rem] leading-relaxed text-paper/60">{profile.availability}</p>
+              <p className="mt-5 max-w-md text-[0.9rem] leading-relaxed text-paper/60">
+                {profile.availability}
+              </p>
               <a
                 href={`mailto:${profile.email}`}
                 className="mt-8 inline-flex items-baseline gap-3 border-b border-paper/30 pb-1 text-lg transition-colors hover:border-signal hover:text-signal sm:text-2xl"
@@ -220,9 +286,14 @@ export default async function AboutPage() {
                 ["Location", profile.location],
                 ["Status", "Open for collaborations"],
               ].map(([label, value]) => (
-                <div key={label} className="flex items-baseline justify-between gap-4 border-b border-paper/10 pb-3">
+                <div
+                  key={label}
+                  className="flex items-baseline justify-between gap-4 border-b border-paper/10 pb-3"
+                >
                   <dt className="eyebrow-sm text-paper/40">{label}</dt>
-                  <dd className="text-right text-[0.82rem] text-paper/80">{value}</dd>
+                  <dd className="text-right text-[0.82rem] text-paper/80">
+                    {value}
+                  </dd>
                 </div>
               ))}
             </dl>

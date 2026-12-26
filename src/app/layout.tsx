@@ -43,7 +43,7 @@ export async function generateMetadata(): Promise<Metadata> {
     authors: [{ name: `${profile.name} Studio` }],
     creator: `${profile.name} Studio`,
     keywords: [
-      "Arrab",
+      "arrab",
       "creative technology studio",
       "creative studio",
       "technology",

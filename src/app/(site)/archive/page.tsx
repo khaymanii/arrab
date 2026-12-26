@@ -16,14 +16,22 @@ export const metadata: Metadata = {
   alternates: { canonical: "/archive" },
   openGraph: {
     title: "The Archive — Arrab",
-    description: "Ideas, collaborations, milestones and notes from across the studio.",
+    description:
+      "Ideas, collaborations, milestones and notes from across the studio.",
     url: "/archive",
-    images: [{ url: "/api/og?title=The%20Archive&label=One%20studio%2C%20many%20threads&kind=studio", width: 1200, height: 630 }],
+    images: [
+      {
+        url: "/api/og?title=The%20Archive&label=One%20studio%2C%20many%20threads&kind=studio",
+        width: 1200,
+        height: 630,
+      },
+    ],
   },
 };
 
 export default async function ArchivePage() {
-  const { ideas, collaborations, achievements, articles, counts } = await getArchiveOverview();
+  const { ideas, collaborations, achievements, articles, counts } =
+    await getArchiveOverview();
 
   const sections = [
     {
@@ -31,8 +39,11 @@ export default async function ArchivePage() {
       eyebrow: "Open files",
       title: "Ideas & Experiments",
       count: counts.ideas,
-      description: "Concepts, research and prototypes that have not become projects yet.",
-      latest: ideas[0] ? `${ideas[0].title} — ${STAGE_LABELS[ideas[0].stage]}` : "The first idea is being filed.",
+      description:
+        "Concepts, research and prototypes that have not become projects yet.",
+      latest: ideas[0]
+        ? `${ideas[0].title} — ${STAGE_LABELS[ideas[0].stage]}`
+        : "The first idea is being filed.",
       tone: "tone-tech",
     },
     {
@@ -41,7 +52,9 @@ export default async function ArchivePage() {
       title: "Collaborations",
       count: counts.collaborations,
       description: "People, studios and organisations Arrab has built with.",
-      latest: collaborations[0] ? collaborations[0].title : "The record is open.",
+      latest: collaborations[0]
+        ? collaborations[0].title
+        : "The record is open.",
       tone: "tone-fashion",
     },
     {
@@ -49,8 +62,11 @@ export default async function ArchivePage() {
       eyebrow: "The timeline",
       title: "Achievements",
       count: counts.achievements,
-      description: "Launches, publications, partnerships and recognitions, in order.",
-      latest: achievements[0] ? achievements[0].title : "The record starts when there is something real to record.",
+      description:
+        "Launches, publications, partnerships and recognitions, in order.",
+      latest: achievements[0]
+        ? achievements[0].title
+        : "The record starts when there is something real to record.",
       tone: "tone-music",
     },
   ];
@@ -75,7 +91,7 @@ export default async function ArchivePage() {
               key={section.href}
               href={section.href}
               className={cn(
-                "group flex min-h-[20rem] flex-col justify-between p-6 transition-colors duration-500 hover:bg-paper-2 sm:p-8",
+                "group flex min-h-80 flex-col justify-between p-6 transition-colors duration-500 hover:bg-paper-2 sm:p-8",
                 index > 0 && "border-t border-ink md:border-l md:border-t-0",
               )}
             >
@@ -89,13 +105,21 @@ export default async function ArchivePage() {
                 <h2 className="display mt-8 text-[clamp(2rem,3.5vw,3rem)] transition-colors group-hover:text-signal">
                   {section.title}
                 </h2>
-                <p className="mt-3 max-w-xs text-[0.82rem] leading-relaxed text-ink-3">{section.description}</p>
+                <p className="mt-3 max-w-xs text-[0.82rem] leading-relaxed text-ink-3">
+                  {section.description}
+                </p>
                 <p className="mt-5 line-clamp-2 border-t border-line pt-3 font-mono text-[0.58rem] uppercase leading-relaxed tracking-[0.08em] text-ink-3">
                   {section.latest}
                 </p>
               </div>
-              <span aria-hidden="true" className="eyebrow-sm mt-6 inline-flex items-center gap-2 text-ink">
-                Open <span className="transition-transform group-hover:translate-x-0.5">↗</span>
+              <span
+                aria-hidden="true"
+                className="eyebrow-sm mt-6 inline-flex items-center gap-2 text-ink"
+              >
+                Open{" "}
+                <span className="transition-transform group-hover:translate-x-0.5">
+                  ↗
+                </span>
               </span>
             </Link>
           ))}
@@ -120,16 +144,21 @@ export default async function ArchivePage() {
               >
                 <div className="min-w-0">
                   <p className="eyebrow-sm text-ink-3">
-                    {getRoom(idea.discipline).label} / {STAGE_LABELS[idea.stage]}
+                    {getRoom(idea.discipline).label} /{" "}
+                    {STAGE_LABELS[idea.stage]}
                   </p>
                   <h3 className="mt-1.5 font-serif text-[1.4rem] leading-tight transition-colors group-hover:text-signal">
                     {idea.title}
                   </h3>
                 </div>
-                <span className="eyebrow-sm shrink-0 text-ink-3">{String(index + 1).padStart(2, "0")}</span>
+                <span className="eyebrow-sm shrink-0 text-ink-3">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
               </Link>
             ))}
-            {ideas.length === 0 ? <p className="text-sm text-ink-3">No open files yet.</p> : null}
+            {ideas.length === 0 ? (
+              <p className="text-sm text-ink-3">No open files yet.</p>
+            ) : null}
           </div>
         </div>
       </section>
@@ -146,7 +175,9 @@ export default async function ArchivePage() {
           {articles.slice(0, 3).map((article, index) => (
             <ListRow key={article.id} entry={articleCard(article, index)} />
           ))}
-          {articles.length === 0 ? <p className="text-sm text-ink-3">No journal entries yet.</p> : null}
+          {articles.length === 0 ? (
+            <p className="text-sm text-ink-3">No journal entries yet.</p>
+          ) : null}
         </div>
       </section>
 
@@ -156,13 +187,17 @@ export default async function ArchivePage() {
             <p className="eyebrow text-ink-3 lg:col-span-3">A living archive</p>
             <div className="lg:col-span-9">
               <p className="display max-w-3xl text-[clamp(2rem,4vw,3.6rem)] leading-[1.02]">
-                A studio should be able to show its thinking, not just its conclusions.
+                A studio should be able to show its thinking, not just its
+                conclusions.
               </p>
               <p className="mt-4 max-w-lg text-sm leading-relaxed text-ink-3">
-                Files are added as the work moves. Status labels record what is true now — exploring, prototyping, in
-                development, complete.
+                Files are added as the work moves. Status labels record what is
+                true now — exploring, prototyping, in development, complete.
               </p>
-              <Link href="/about#principles" className="eyebrow-sm arrow-slide mt-6 inline-flex text-ink hover:text-signal">
+              <Link
+                href="/about#principles"
+                className="eyebrow-sm arrow-slide mt-6 inline-flex text-ink hover:text-signal"
+              >
                 How the studio works <span aria-hidden="true">↗</span>
               </Link>
             </div>

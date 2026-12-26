@@ -30,7 +30,9 @@ export function Footer({ profile }: { profile: StudioProfile }) {
                 ↗
               </span>
             </a>
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-paper/55">{profile.availability}</p>
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-paper/55">
+              {profile.availability}
+            </p>
           </div>
 
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:pt-1">
@@ -43,7 +45,9 @@ export function Footer({ profile }: { profile: StudioProfile }) {
                       href={room.href}
                       className="group inline-flex items-baseline gap-2 text-sm text-paper/80 transition-colors hover:text-signal"
                     >
-                      <span className="font-mono text-[0.58rem] text-paper/35">{room.index}</span>
+                      <span className="font-mono text-[0.58rem] text-paper/35">
+                        {room.index}
+                      </span>
                       {room.label}
                     </Link>
                   </li>
@@ -90,7 +94,7 @@ export function Footer({ profile }: { profile: StudioProfile }) {
             <span className="status-dot text-acid" aria-hidden="true" />
             {profile.location || "Working globally"} · {profile.tagline}
           </p>
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[0.65rem] uppercase tracking-[0.1em] text-paper/40">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[0.65rem] uppercase tracking-widest text-paper/40">
             {profile.socials.map((social) => (
               <a
                 key={social.href}
@@ -117,7 +121,7 @@ export function Footer({ profile }: { profile: StudioProfile }) {
             aria-hidden="true"
             className="pointer-events-none select-none whitespace-nowrap pb-2 text-[clamp(4.5rem,21vw,19rem)] font-semibold uppercase leading-[0.78] tracking-[-0.075em] text-paper"
           >
-            ARRAB
+            arrab
           </span>
           <span className="shrink-0 pb-2 text-right font-mono text-[0.55rem] uppercase leading-relaxed tracking-[0.12em] text-paper/35">
             One studio
