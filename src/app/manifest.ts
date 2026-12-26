@@ -1,0 +1,21 @@
+import type { MetadataRoute } from "next";
+
+export default function manifest(): MetadataRoute.Manifest {
+  return {
+    name: "Arrab — Independent Creative Technology Studio",
+    short_name: "Arrab",
+    description:
+      "An independent creative technology studio exploring ideas across technology, fashion and music.",
+    start_url: "/",
+    display: "standalone",
+    background_color: "#f1eee6",
+    theme_color: "#f1eee6",
+    icons: [
+      {
+        src: "/icon.svg",
+        sizes: "any",
+        type: "image/svg+xml",
+      },
+    ],
+  };
+}
