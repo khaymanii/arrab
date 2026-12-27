@@ -6,7 +6,6 @@ const LINKS = [
   { label: "Ideas & Experiments", href: "/ideas" },
   { label: "Collaborations", href: "/collaborations" },
   { label: "Achievements", href: "/achievements" },
-  { label: "Journal", href: "/journal" },
 ];
 
 export function ArchiveNav({ active }: { active: string }) {

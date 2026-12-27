@@ -275,12 +275,6 @@ export default async function CollaborationsPage() {
               >
                 Achievements
               </Link>
-              <Link
-                href="/journal"
-                className="display link-line text-3xl hover:text-signal"
-              >
-                Journal
-              </Link>
             </div>
           </div>
         </div>

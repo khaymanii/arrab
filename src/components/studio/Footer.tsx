@@ -5,7 +5,6 @@ import { ARCHIVE_LINKS, ROOMS } from "@/lib/rooms";
 
 const STUDIO_LINKS = [
   { label: "About the studio", href: "/about" },
-  { label: "Journal", href: "/journal" },
   { label: "Search", href: "/search" },
   { label: "Contact", href: "/about#contact" },
 ];

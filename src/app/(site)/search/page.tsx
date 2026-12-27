@@ -132,7 +132,7 @@ export default async function SearchPage(props: PageProps<"/search">) {
               <div className="mt-10 grid gap-6 border-t border-line pt-6 sm:grid-cols-3">
                 {[
                   ["Rooms", "Search by discipline or subject.", "/archive"],
-                  ["Journal", "Essays, notes and process writing.", "/journal"],
+                  ["Achievements", "Milestones, launches and recognition.", "/achievements"],
                   ["Ideas", "Open questions and experiments.", "/ideas"],
                 ].map(([title, note, href]) => (
                   <Link key={title} href={href} className="group">

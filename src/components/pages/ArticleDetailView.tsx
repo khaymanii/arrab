@@ -26,8 +26,8 @@ export function ArticleDetailView({
       <header className="border-b border-line">
         <div className="wrap pt-8 pb-10 sm:pb-14">
           <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-line pb-4">
-            <Link href="/journal" className="eyebrow-sm link-line text-ink-3 hover:text-ink">
-              ← Journal
+            <Link href="/archive" className="eyebrow-sm link-line text-ink-3 hover:text-ink">
+              ← Archive
             </Link>
             <p className="eyebrow-sm text-ink-3">
               {article.category} · {formatDate(article.publishedAt)}
@@ -92,10 +92,10 @@ export function ArticleDetailView({
               <ShareRow title={article.title} />
             </div>
             <Link
-              href="/journal"
+              href="/archive"
               className="eyebrow-sm arrow-slide mt-7 inline-flex text-ink hover:text-signal"
             >
-              All journal entries <span aria-hidden="true">↗</span>
+              Back to the archive <span aria-hidden="true">↗</span>
             </Link>
           </div>
         </aside>
@@ -137,7 +137,7 @@ export function ArticleDetailView({
         </div>
       </div>
 
-      <nav aria-label="Journal navigation" className="border-t border-ink">
+      <nav aria-label="Article navigation" className="border-t border-ink">
         <div className="wrap grid sm:grid-cols-2">
           {previous ? (
             <Link

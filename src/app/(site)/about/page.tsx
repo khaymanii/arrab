@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-
 import { JsonLd } from "@/components/studio/JsonLd";
 import { PageHeader } from "@/components/studio/Section";
 import { VisualFrame } from "@/components/studio/VisualFrame";

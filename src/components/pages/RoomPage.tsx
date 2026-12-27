@@ -84,7 +84,7 @@ export async function RoomPage({ discipline }: { discipline: Discipline }) {
               eyebrow="Room in progress"
               title="This room is being prepared."
               description="There are no published project files here yet. The archive will open as the work is documented."
-              action={{ label: "Read the journal", href: "/journal" }}
+              action={{ label: "Explore the archive", href: "/archive" }}
             />
           )}
         </div>
@@ -127,11 +127,9 @@ export async function RoomPage({ discipline }: { discipline: Discipline }) {
 
       <section className="wrap py-12 sm:py-16">
         <SectionHeading
-          eyebrow="Journal"
+          eyebrow="Notes"
           title="Notes that touch this room"
           description="Essays, process notes and observations connected to the work here."
-          href="/journal"
-          linkLabel="Read the journal"
         />
         <div className="mt-8">
           {journal.map((article, index) => (

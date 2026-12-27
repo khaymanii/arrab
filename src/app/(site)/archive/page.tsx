@@ -165,11 +165,9 @@ export default async function ArchivePage() {
 
       <section className="wrap py-12 sm:py-16">
         <SectionHeading
-          eyebrow="Journal"
+          eyebrow="Notes"
           title="Recently published"
           description="Essays and process notes connected to the archive."
-          href="/journal"
-          linkLabel="Read the journal"
         />
         <div className="mt-8">
           {articles.slice(0, 3).map((article, index) => (

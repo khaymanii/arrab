@@ -19,7 +19,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: absoluteUrl("/technology"), changeFrequency: "weekly", priority: 0.9 },
     { url: absoluteUrl("/fashion"), changeFrequency: "weekly", priority: 0.9 },
     { url: absoluteUrl("/music"), changeFrequency: "weekly", priority: 0.9 },
-    { url: absoluteUrl("/journal"), changeFrequency: "weekly", priority: 0.8 },
     { url: absoluteUrl("/archive"), changeFrequency: "weekly", priority: 0.8 },
     { url: absoluteUrl("/ideas"), changeFrequency: "weekly", priority: 0.7 },
     { url: absoluteUrl("/collaborations"), changeFrequency: "monthly", priority: 0.6 },
