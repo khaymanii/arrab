@@ -151,9 +151,9 @@ export default async function AdminOverviewPage() {
           <section className="border border-line p-5">
             <h2 className="eyebrow text-ink-3">How content is stored</h2>
             <p className="mt-3 text-[0.78rem] leading-relaxed text-ink-3">
-              Content is saved as JSON in <code className="font-mono text-[0.7rem] text-ink">content/</code>, and uploads
-              live in <code className="font-mono text-[0.7rem] text-ink">public/uploads/</code>. Both need a persistent
-              filesystem in production — see the README.
+              Content, profile settings and uploaded media are stored in Postgres through{" "}
+              <code className="font-mono text-[0.7rem] text-ink">DATABASE_URL</code>. Add it to your environment before
+              deploying.
             </p>
           </section>
         </aside>

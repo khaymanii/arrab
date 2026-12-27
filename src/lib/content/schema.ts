@@ -226,14 +226,6 @@ export const COLLECTION_SCHEMAS = {
   achievements: achievementSchema,
 } satisfies Record<EntryKind, z.ZodTypeAny>;
 
-export const COLLECTION_FILES: Record<EntryKind, string> = {
-  projects: "projects.json",
-  articles: "articles.json",
-  ideas: "ideas.json",
-  collaborations: "collaborations.json",
-  achievements: "achievements.json",
-};
-
 export const ID_PREFIXES: Record<EntryKind, string> = {
   projects: "prj",
   articles: "art",

@@ -45,9 +45,9 @@ export default async function AdminSettingsPage() {
                 <dd className="font-mono text-[0.65rem]">{process.env.NODE_ENV}</dd>
               </div>
               <div className="flex items-baseline justify-between gap-3 border-b border-line pb-2">
-                <dt className="text-ink-3">Content folder</dt>
-                <dd className="max-w-[10rem] truncate font-mono text-[0.65rem]" title={process.env.CONTENT_DIR ?? "content"}>
-                  {process.env.CONTENT_DIR ?? "content"}
+                <dt className="text-ink-3">Content store</dt>
+                <dd className="max-w-[10rem] truncate font-mono text-[0.65rem]">
+                  {process.env.DATABASE_URL ? "Postgres" : "not configured"}
                 </dd>
               </div>
               <div className="flex items-baseline justify-between gap-3">
@@ -56,8 +56,9 @@ export default async function AdminSettingsPage() {
               </div>
             </dl>
             <p className="mt-3 text-[0.72rem] leading-relaxed text-ink-3">
-              Content and uploads are written to disk. In production, mount a persistent volume and point{" "}
-              <code className="font-mono text-[0.68rem] text-ink">CONTENT_DIR</code> at it.
+              Content and uploaded media are stored in Postgres. Set{" "}
+              <code className="font-mono text-[0.68rem] text-ink">DATABASE_URL</code> in your deployment
+              environment.
             </p>
           </section>
         </aside>

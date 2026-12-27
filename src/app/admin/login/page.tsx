@@ -21,8 +21,7 @@ export default async function AdminLoginPage({ searchParams }: { searchParams: P
 
   if (await getAdminSession()) redirect(destination);
 
-  const { configured, isProduction } = authConfiguration();
-  const usingDevFallback = !isProduction && !process.env.ADMIN_PASSWORD;
+  const { configured } = authConfiguration();
 
   return (
     <div className="grid min-h-screen lg:grid-cols-2">
@@ -83,12 +82,6 @@ export default async function AdminLoginPage({ searchParams }: { searchParams: P
           ) : (
             <LoginForm next={destination} />
           )}
-
-          {usingDevFallback ? (
-            <p className="mt-4 font-mono text-[0.6rem] leading-relaxed text-ink-3">
-              Local development fallback password: <span className="text-ink">arrab-studio</span>
-            </p>
-          ) : null}
 
           <div className="mt-10 border-t border-line pt-4">
             <Link href="/" className="eyebrow-sm link-line text-ink-3 hover:text-ink">

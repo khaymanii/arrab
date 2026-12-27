@@ -12,7 +12,7 @@ The site is deliberately a studio — not a developer portfolio template. It use
 - **Motion** for page transitions and small interface gestures
 - **Zod** for validating content on read and write
 - **React Markdown + remark-gfm** for journal and project bodies
-- JSON files on disk as the content store — no database to operate
+- **Postgres** as the content store, queried with `@neondatabase/serverless` — entries, profile and uploaded media all persist in the database
 
 No stock imagery or fabricated project photography is bundled. Artwork is drawn in SVG from a deterministic seed, and the owner can override any visual with an upload.
 
@@ -23,12 +23,13 @@ Requires Node.js 20+.
 ```bash
 npm install
 cp .env.example .env.local     # Windows PowerShell: Copy-Item .env.example .env.local
+# Set DATABASE_URL in .env.local to a Postgres connection string (e.g. Neon)
 npm run dev
 ```
 
-Open <http://localhost:3000>. The admin desk is at <http://localhost:3000/admin>.
+Open <http://localhost:3000>. The admin desk is at <http://localhost:3000/admin>. Tables are created automatically in Postgres on first use.
 
-In development, if `ADMIN_PASSWORD` is not set, the fallback password is **`arrab-studio`**. Set `ADMIN_PASSWORD` and `ADMIN_SESSION_SECRET` before deploying — production login is disabled without them.
+In local `next dev`, if `ADMIN_PASSWORD` is not set, the fallback password is **`arrab-studio`** (never shown in the UI and disabled on Vercel and production builds). Set `ADMIN_PASSWORD` and `ADMIN_SESSION_SECRET` before deploying — production login is disabled without them.
 
 ### Environment
 
@@ -37,7 +38,7 @@ In development, if `ADMIN_PASSWORD` is not set, the fallback password is **`arra
 | `NEXT_PUBLIC_SITE_URL` | Canonical URL used by metadata, sitemap and Open Graph images. |
 | `ADMIN_PASSWORD` | Studio desk password. Required in production. |
 | `ADMIN_SESSION_SECRET` | HMAC secret for the session cookie (32+ random characters). Required in production. |
-| `CONTENT_DIR` | Optional absolute path to the content directory. Defaults to `./content`. |
+| `DATABASE_URL` | Postgres connection string. Required — content, profile and media are stored in Postgres. |
 
 Generate a secret with `openssl rand -base64 32` (or any password manager).
 
@@ -56,28 +57,23 @@ Editor behaviour:
 - **Preview** opens `/preview/[kind]/[id]`, which requires an admin session and works for drafts. Drafts never appear on public routes, in search, sitemap or related content.
 - **Featured** entries appear on the homepage, ordered by feature rank then date.
 - **Connections** link files across kinds; related work is shown at the bottom of detail pages.
-- **Publishing** writes the file and revalidates the public site immediately.
+- **Publishing** saves the entry to Postgres and revalidates the public site immediately.
 - **Artwork** has a style and seed; “Shuffle” gives a new composition without changing the copy. Adding an image URL overrides the generated artwork.
 - **Sample content** is flagged on the entry (`sample: true`) and can be removed all at once from Settings.
 
-Uploads accept PNG, JPEG, WebP, AVIF, GIF, MP3, WAV, OGG, M4A, MP4 and WebM up to 16 MB. Files land in `public/uploads/`.
+Uploads accept PNG, JPEG, WebP, AVIF, GIF, MP3, WAV, OGG, M4A, MP4 and WebM up to 16 MB. File metadata and bytes are stored in Postgres and served from `/uploads/[filename]`, so uploads work on serverless hosts such as Vercel. (Vercel's own request body limit of ~4.5 MB still applies there.)
 
 ## Content model
 
-Content lives in `content/` as validated JSON:
+Content is stored in Postgres as validated documents:
 
-```
-content/
-  profile.json
-  projects.json
-  articles.json
-  ideas.json
-  collaborations.json
-  achievements.json
-  media.json
-```
+- **`studio_profile`** — a single row (`id = 1`) holding the validated studio profile.
+- **`entries`** — one row per project, journal article, idea, collaboration or milestone, keyed by `(kind, id)` and uniquely constrained by `(kind, slug)`. The validated entry document is stored in a `jsonb` column alongside kind, slug and status.
+- **`media_assets`** — metadata plus the binary file (`bytea`) for each upload.
 
-Schemas and enums are in `src/lib/content/schema.ts`. All entries share a base shape: `id`, `slug`, `title`, `subtitle`, `summary`, `status` (`draft | published | archived`), `featured`, `featuredRank`, `tags`, `visual`, `gallery`, `body`, `links`, `relatedIds`, `sample` and dates.
+Tables and indexes are created automatically on first use. Schemas and enums are in `src/lib/content/schema.ts`, and all reads and writes are validated with Zod. The unique database constraint prevents duplicate slugs, and writes are single SQL statements.
+
+All entries share a base shape: `id`, `slug`, `title`, `subtitle`, `summary`, `status` (`draft | published | archived`), `featured`, `featuredRank`, `tags`, `visual`, `gallery`, `body`, `links`, `relatedIds`, `sample` and dates.
 
 Kind-specific fields:
 
@@ -87,21 +83,18 @@ Kind-specific fields:
 - **Collaboration** — collaborator, rooms, contribution, credits, date.
 - **Achievement** — category, date, external URL.
 - **Profile** — studio identity, philosophy, contact, SEO defaults.
-- **Media** — uploaded file metadata.
+- **Media** — uploaded file metadata and bytes.
 
-Reads are validated; invalid JSON fails loudly rather than rendering partial content. Writes are queued and atomic (write to a temporary file, then rename), so a crash cannot leave a half-written collection.
+### Content and samples
 
-### Replacing the sample content
-
-The repository ships with clearly marked placeholder work so the design can be reviewed. Nothing claims to be a real client, award or collaboration: collaborations and achievements start empty with designed empty states.
+The studio starts without fabricated projects, collaborations or achievements. Empty states are part of the design. If you import sample entries, they carry `sample: true` and can be removed together from **Settings → Sample content**.
 
 1. Sign in at `/admin`.
-2. Edit or delete the seeded entries (they carry a `sample` badge in the desk).
-3. Or open **Settings → Sample content → Remove sample files** once your own work is ready. This deletes every entry still marked as a sample and clears the profile flag.
-4. Replace the studio profile and SEO copy in **Settings**.
-5. Point `NEXT_PUBLIC_SITE_URL` at the real domain and re-check `/sitemap.xml` and social cards.
+2. Add or edit content in the desk.
+3. Open **Settings** to update the studio profile and SEO copy.
+4. Point `NEXT_PUBLIC_SITE_URL` at the real domain and re-check `/sitemap.xml` and social cards.
 
-Do not add achievements, press or collaborations that did not happen. Empty states are intentionally part of the design.
+Do not add achievements, press or collaborations that did not happen.
 
 ## Artwork
 
@@ -118,13 +111,15 @@ npm run build
 npm start
 ```
 
-Production requirements:
+Production requirements (including Vercel):
 
-- **A persistent, writable content directory.** Mount a volume and set `CONTENT_DIR` to it, or keep the repository’s `content/` on persistent disk.
-- **A persistent, writable uploads directory.** `public/uploads/` must survive deploys. Mount a volume there (or symlink it to one).
-- **Or a different persistence layer.** Serverless platforms with read-only filesystems (including Vercel’s default runtime) cannot accept admin writes. Either run this on a VPS/container with a volume, or replace `src/lib/content/store.ts` with a database/object-storage adapter and keep the same query surface.
+- **`DATABASE_URL`** — a Postgres database such as Neon. Tables are created automatically on first use; content, profile and uploads persist there.
+- **`ADMIN_PASSWORD`** and **`ADMIN_SESSION_SECRET`** — required for the studio desk. The local development fallback is disabled on Vercel and production builds.
+- **`NEXT_PUBLIC_SITE_URL`** — the real canonical domain.
 - **HTTPS.** The session cookie is marked `secure` in production, so sign-in requires HTTPS.
-- **Backups.** Copy `content/` and `public/uploads/` together; they are the site’s data.
+- **Backups.** Back up the Postgres database; it is the site's data.
+
+No writable filesystem is required, so the app runs on Vercel serverless functions without a volume.
 
 The login endpoint has an in-memory rate limit (8 attempts / 10 minutes per client). That is appropriate for a single-instance studio site; use a shared store if you run multiple instances.
 
@@ -150,12 +145,11 @@ src/
     pages/             shared detail and room views
     admin/             desk shell, editor, media manager, settings
   lib/
-    content/           schemas, JSON store, queries, admin options
+    content/           schemas, Postgres store, queries, admin options
     auth.ts            sessions, password checks, rate limiting
     api.ts             API guards and error mapping
     rooms.ts           room definitions, labels, navigation
-content/               editable content (JSON)
-public/uploads/        owner uploads
+uploads/[filename]     serves media bytes stored in Postgres
 scripts/shots.mjs      headless Chrome screenshot QA
 ```
 

@@ -12,17 +12,22 @@ const DEV_SECRET = "arrab-development-session-secret";
 let warnedAboutFallback = false;
 
 export function authConfiguration() {
-  const isProduction = process.env.NODE_ENV === "production";
-  const password = process.env.ADMIN_PASSWORD || (isProduction ? "" : DEV_PASSWORD);
-  const secret =
-    process.env.ADMIN_SESSION_SECRET ||
-    (isProduction ? "" : DEV_SECRET) ||
-    "";
+  // The fallback exists only for local `next dev`. Any built or hosted
+  // deployment (including Vercel previews/production) must use real env vars.
+  const isDevelopment =
+    process.env.NODE_ENV === "development" &&
+    !process.env.VERCEL &&
+    !process.env.VERCEL_ENV;
 
-  if (!isProduction && !process.env.ADMIN_PASSWORD && !warnedAboutFallback) {
+  const password =
+    process.env.ADMIN_PASSWORD || (isDevelopment ? DEV_PASSWORD : "");
+  const secret =
+    process.env.ADMIN_SESSION_SECRET || (isDevelopment ? DEV_SECRET : "");
+
+  if (isDevelopment && !process.env.ADMIN_PASSWORD && !warnedAboutFallback) {
     warnedAboutFallback = true;
     console.warn(
-      "\n[arrab] ADMIN_PASSWORD is not set. Using the development password. " +
+      "\n[arrab] ADMIN_PASSWORD is not set. Using the local development password. " +
         "Set ADMIN_PASSWORD and ADMIN_SESSION_SECRET before deploying.\n",
     );
   }
@@ -31,7 +36,6 @@ export function authConfiguration() {
     configured: Boolean(password && secret),
     password,
     secret,
-    isProduction,
   };
 }
 

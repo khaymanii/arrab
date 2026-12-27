@@ -121,7 +121,7 @@ function MobileTabBar({ pathname }: { pathname: string }) {
                 >
                   <NavIcon
                     href={link.href}
-                    className="h-[17px] w-[17px] shrink-0"
+                    className="h-4.25 w-4.25 shrink-0"
                   />
                 </span>
                 <span className="max-w-full truncate">{link.label}</span>

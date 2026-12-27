@@ -1,11 +1,9 @@
 import { randomUUID } from "node:crypto";
-import { promises as fs } from "node:fs";
-import path from "node:path";
 import { revalidatePath } from "next/cache";
 import { NextResponse } from "next/server";
 
 import { apiError, guardAdmin, routeError } from "@/lib/api";
-import { PUBLIC_UPLOAD_DIR, addMedia, getMedia } from "@/lib/content/store";
+import { addMedia, getMedia } from "@/lib/content/store";
 
 const MAX_BYTES = 16 * 1024 * 1024;
 
@@ -57,18 +55,19 @@ export async function POST(request: Request) {
 
     const bytes = Buffer.from(await file.arrayBuffer());
     const filename = `${Date.now().toString(36)}-${randomUUID().slice(0, 8)}.${extension}`;
-    await fs.mkdir(PUBLIC_UPLOAD_DIR, { recursive: true });
-    await fs.writeFile(path.join(PUBLIC_UPLOAD_DIR, filename), bytes);
 
-    const asset = await addMedia({
-      id: `med_${randomUUID().replaceAll("-", "").slice(0, 10)}`,
-      url: `/uploads/${filename}`,
-      name: file.name || filename,
-      alt: String(form.get("alt") ?? "").trim(),
-      mime,
-      size: file.size,
-      createdAt: new Date().toISOString(),
-    });
+    const asset = await addMedia(
+      {
+        id: `med_${randomUUID().replaceAll("-", "").slice(0, 10)}`,
+        url: `/uploads/${filename}`,
+        name: file.name || filename,
+        alt: String(form.get("alt") ?? "").trim(),
+        mime,
+        size: file.size,
+        createdAt: new Date().toISOString(),
+      },
+      { filename, bytes },
+    );
 
     revalidatePath("/", "layout");
     return NextResponse.json({ ok: true, asset }, { status: 201 });
