@@ -1,40 +1,80 @@
 @import "tailwindcss";
 
 @theme {
-  --color-paper: #f1eee6;
-  --color-paper-2: #e9e5da;
-  --color-paper-3: #ddd7c8;
-  --color-ink: #141412;
-  --color-ink-2: #3d3a33;
-  --color-ink-3: #6d685c;
-  --color-line: #c9c3b4;
-  --color-line-soft: #d9d4c6;
-  --color-signal: #d8502a;
-  --color-signal-deep: #a83a1d;
+  /* White, black and yellow — one palette for the whole studio. */
+  --color-paper: #ffffff;
+  --color-paper-2: #f5f5f0;
+  --color-paper-3: #ecece4;
+  --color-ink: #0a0a0a;
+  --color-ink-2: #2e2e2e;
+  --color-ink-3: #606060;
+  --color-line: #d4d4c8;
+  --color-line-soft: #e6e6dc;
+  --color-signal: #8a6d00;
+  --color-signal-deep: #6b5400;
 
-  --color-tech: #17483b;
-  --color-tech-deep: #0b2a22;
-  --color-tech-soft: #d7e5dd;
-  --color-acid: #c9f75a;
+  --color-tech: #0a0a0a;
+  --color-tech-deep: #0a0a0a;
+  --color-tech-soft: #fff3b0;
+  --color-acid: #ffd60a;
 
-  --color-fashion: #7a2f2a;
-  --color-fashion-deep: #391411;
-  --color-fashion-soft: #ecd9ce;
-  --color-peach: #f0bf9f;
+  --color-fashion: #ffd60a;
+  --color-fashion-deep: #c9a800;
+  --color-fashion-soft: #fff6cc;
+  --color-peach: #ffd60a;
 
-  --color-music: #2b2348;
-  --color-music-deep: #161026;
-  --color-music-soft: #ded8e9;
-  --color-sulfur: #e3ff52;
+  --color-music: #0a0a0a;
+  --color-music-deep: #0a0a0a;
+  --color-music-soft: #f5f5f0;
+  --color-sulfur: #ffd60a;
 
-  --font-sans: var(--font-instrument-sans), "Helvetica Neue", Arial, sans-serif;
-  --font-serif: var(--font-instrument-serif), "Iowan Old Style", Georgia, serif;
-  --font-mono: var(--font-jetbrains-mono), "SFMono-Regular", Consolas, monospace;
+  --font-sans: var(--font-space-grotesk), "Helvetica Neue", Arial, sans-serif;
+  --font-serif: var(--font-fraunces), "Iowan Old Style", Georgia, serif;
+  --font-mono: var(--font-space-mono), "SFMono-Regular", Consolas, monospace;
 
   --breakpoint-xs: 30rem;
   --breakpoint-3xl: 110rem;
 
   --ease-studio: cubic-bezier(0.22, 0.61, 0.24, 1);
+}
+
+:root {
+  --inverted-signal: #ffd60a;
+}
+
+.dark {
+  --color-paper: #0a0a0a;
+  --color-paper-2: #151515;
+  --color-paper-3: #212121;
+  --color-ink: #f7f7f2;
+  --color-ink-2: #d4d4cc;
+  --color-ink-3: #a1a196;
+  --color-line: #34342e;
+  --color-line-soft: #262620;
+  --color-signal: #ffd60a;
+  --color-signal-deep: #ffe66d;
+
+  --color-tech: #ffd60a;
+  --color-tech-deep: #ffe66d;
+  --color-tech-soft: #2c2500;
+  --color-acid: #ffd60a;
+
+  --color-fashion: #ffd60a;
+  --color-fashion-deep: #ffe66d;
+  --color-fashion-soft: #2c2500;
+  --color-peach: #ffd60a;
+
+  --color-music: #ffd60a;
+  --color-music-deep: #ffe66d;
+  --color-music-soft: #1c1c18;
+  --color-sulfur: #ffd60a;
+
+  --inverted-signal: #6b5400;
+}
+
+/* Inverted (ink) panels flip between modes, so the accent on them follows. */
+.bg-ink {
+  --color-signal: var(--inverted-signal);
 }
 
 @layer base {
@@ -59,6 +99,9 @@
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
+    transition:
+      background-color 0.3s var(--ease-studio),
+      color 0.3s var(--ease-studio);
   }
 
   ::selection {
@@ -139,39 +182,48 @@
   }
 
   .tone-studio {
-    --tone: var(--color-ink);
-    --tone-deep: #0b0b0a;
+    --tone: #0a0a0a;
+    --tone-deep: #000000;
     --tone-soft: var(--color-paper-2);
-    --tone-bright: var(--color-signal);
-    --tone-ink: var(--color-paper);
-    --tone-line: rgba(241, 238, 230, 0.22);
+    --tone-bright: #ffd60a;
+    --tone-ink: #ffffff;
+    --tone-line: rgba(255, 255, 255, 0.22);
   }
 
   .tone-tech {
-    --tone: var(--color-tech);
-    --tone-deep: var(--color-tech-deep);
-    --tone-soft: var(--color-tech-soft);
-    --tone-bright: var(--color-acid);
-    --tone-ink: #f3f7ef;
-    --tone-line: rgba(201, 247, 90, 0.24);
+    --tone: #0a0a0a;
+    --tone-deep: #000000;
+    --tone-soft: #fff6cc;
+    --tone-bright: #ffd60a;
+    --tone-ink: #ffffff;
+    --tone-line: rgba(255, 214, 10, 0.28);
   }
 
   .tone-fashion {
-    --tone: var(--color-fashion);
-    --tone-deep: var(--color-fashion-deep);
-    --tone-soft: var(--color-fashion-soft);
-    --tone-bright: var(--color-peach);
-    --tone-ink: #fdf4ea;
-    --tone-line: rgba(240, 191, 159, 0.28);
+    --tone: #ffd60a;
+    --tone-deep: #c9a800;
+    --tone-soft: #fff6cc;
+    --tone-bright: #0a0a0a;
+    --tone-ink: #0a0a0a;
+    --tone-line: rgba(10, 10, 10, 0.22);
   }
 
   .tone-music {
-    --tone: var(--color-music);
-    --tone-deep: var(--color-music-deep);
-    --tone-soft: var(--color-music-soft);
-    --tone-bright: var(--color-sulfur);
-    --tone-ink: #f4f0e6;
-    --tone-line: rgba(227, 255, 82, 0.24);
+    --tone: #f5f5f0;
+    --tone-deep: #ffffff;
+    --tone-soft: #f5f5f0;
+    --tone-bright: #8a6d00;
+    --tone-ink: #0a0a0a;
+    --tone-line: rgba(10, 10, 10, 0.16);
+  }
+
+  .dark .tone-tech,
+  .dark .tone-fashion {
+    --tone-soft: #2a2400;
+  }
+
+  .dark .tone-music {
+    --tone-soft: #1c1c18;
   }
 
   .link-line {
@@ -560,6 +612,11 @@ body::after {
   opacity: 0.035;
   mix-blend-mode: multiply;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.dark body::after {
+  opacity: 0.05;
+  mix-blend-mode: screen;
 }
 
 @media (prefers-reduced-motion: reduce) {

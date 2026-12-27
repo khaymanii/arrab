@@ -1,12 +1,12 @@
 import Link from "next/link";
 
-import { FeatureCard, EntryCard, ListRow } from "@/components/studio/EntryCard";
+import { FeatureCard, EntryCard } from "@/components/studio/EntryCard";
 import { Marquee } from "@/components/studio/Room";
 import { SectionHeading } from "@/components/studio/Section";
 import { VisualFrame } from "@/components/studio/VisualFrame";
 import { getHomeData } from "@/lib/content/queries";
-import type { Article, Idea } from "@/lib/content/schema";
-import { articleCard, projectCard } from "@/lib/cards";
+import type { Idea } from "@/lib/content/schema";
+import { projectCard } from "@/lib/cards";
 import { formatDate } from "@/lib/format";
 import { ROOMS, STAGE_LABELS, getRoom } from "@/lib/rooms";
 import { cn } from "@/lib/utils";
@@ -36,7 +36,7 @@ export default async function HomePage() {
               Independent creative technology studio
             </p>
             <p className="eyebrow-sm text-ink-3">
-              Vol. 01 — Three rooms, one archive
+              01 Studio — Three rooms, 01 archive
             </p>
             <p className="eyebrow-sm hidden text-ink-3 md:block">
               Open for collaborations
@@ -44,8 +44,8 @@ export default async function HomePage() {
           </div>
 
           <div className="relative mt-6 sm:mt-8">
-            <h1 className="ml-[-0.045em] whitespace-nowrap text-[clamp(4.9rem,25vw,25rem)] font-semibold uppercase leading-[0.72] tracking-[-0.075em] text-ink">
-              Arrab
+            <h1 className="ml-[-0.045em] whitespace-nowrap text-[clamp(4.9rem,25vw,25rem)] font-semibold leading-[0.72] tracking-[-0.075em] text-ink">
+              arrab
               <span className="text-signal">.</span>
             </h1>
             <div className="mt-8 grid gap-8 border-t border-ink pt-5 md:grid-cols-12 md:gap-6">

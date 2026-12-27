@@ -29,11 +29,11 @@ export default async function AdminLoginPage({ searchParams }: { searchParams: P
       <div className="relative hidden flex-col justify-between overflow-hidden bg-ink p-10 text-paper lg:flex xl:p-14">
         <div className="absolute inset-0 opacity-[0.16]" aria-hidden="true">
           <svg viewBox="0 0 800 1000" className="h-full w-full" preserveAspectRatio="xMidYMid slice">
-            <circle cx="420" cy="380" r="240" fill="none" stroke="#d8502a" strokeWidth="1" />
-            <circle cx="420" cy="380" r="360" fill="none" stroke="#d8502a" strokeWidth="0.7" strokeDasharray="2 10" />
-            <circle cx="420" cy="380" r="120" fill="none" stroke="#f1eee6" strokeWidth="0.7" />
-            <line x1="0" y1="380" x2="800" y2="380" stroke="#f1eee6" strokeWidth="0.6" />
-            <line x1="420" y1="0" x2="420" y2="1000" stroke="#f1eee6" strokeWidth="0.6" />
+            <circle cx="420" cy="380" r="240" fill="none" stroke="#ffd60a" strokeWidth="1" />
+            <circle cx="420" cy="380" r="360" fill="none" stroke="#ffd60a" strokeWidth="0.7" strokeDasharray="2 10" />
+            <circle cx="420" cy="380" r="120" fill="none" stroke="#ffffff" strokeWidth="0.7" />
+            <line x1="0" y1="380" x2="800" y2="380" stroke="#ffffff" strokeWidth="0.6" />
+            <line x1="420" y1="0" x2="420" y2="1000" stroke="#ffffff" strokeWidth="0.6" />
           </svg>
         </div>
 

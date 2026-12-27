@@ -8,6 +8,7 @@ import { AnimatePresence, motion } from "motion/react";
 import type { StudioProfile } from "@/lib/content/schema";
 import { ARCHIVE_LINKS, NAV_LINKS } from "@/lib/rooms";
 import { cn } from "@/lib/utils";
+import { ThemeToggle } from "@/components/theme/ThemeToggle";
 
 function isActive(pathname: string, href: string): boolean {
   if (href === "/") return pathname === "/";
@@ -124,6 +125,8 @@ export function Header({ profile }: { profile: StudioProfile }) {
           </nav>
 
           <div className="flex items-center gap-2">
+            <ThemeToggle />
+
             <Link
               href="/search"
               className="flex h-9 w-9 items-center justify-center border border-line text-ink transition-colors hover:border-ink hover:bg-ink hover:text-paper"

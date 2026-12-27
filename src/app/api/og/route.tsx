@@ -1,11 +1,11 @@
 import { ImageResponse } from "next/og";
 
 const PALETTES = {
-  technology: { bg: "#17483b", ink: "#f3f7ef", accent: "#c9f75a", label: "TECHNOLOGY" },
-  fashion: { bg: "#7a2f2a", ink: "#fdf4ea", accent: "#f0bf9f", label: "FASHION" },
-  music: { bg: "#171026", ink: "#f4f0e6", accent: "#e3ff52", label: "MUSIC" },
-  studio: { bg: "#141412", ink: "#f1eee6", accent: "#d8502a", label: "STUDIO" },
-  editorial: { bg: "#e9e5da", ink: "#141412", accent: "#d8502a", label: "JOURNAL" },
+  technology: { bg: "#0a0a0a", ink: "#ffffff", accent: "#ffd60a", label: "TECHNOLOGY" },
+  fashion: { bg: "#ffd60a", ink: "#0a0a0a", accent: "#0a0a0a", label: "FASHION" },
+  music: { bg: "#0a0a0a", ink: "#ffffff", accent: "#ffd60a", label: "MUSIC" },
+  studio: { bg: "#0a0a0a", ink: "#ffffff", accent: "#ffd60a", label: "STUDIO" },
+  editorial: { bg: "#ffffff", ink: "#0a0a0a", accent: "#8a6d00", label: "JOURNAL" },
 } as const;
 
 type Kind = keyof typeof PALETTES;
@@ -80,7 +80,7 @@ export async function GET(request: Request) {
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
             <div style={{ width: 18, height: 18, backgroundColor: palette.accent, display: "flex" }} />
-            <span style={{ fontSize: 26, fontWeight: 700, letterSpacing: "-0.04em" }}>ARRAB</span>
+            <span style={{ fontSize: 26, fontWeight: 700, letterSpacing: "-0.04em" }}>arrab</span>
           </div>
           <span
             style={{

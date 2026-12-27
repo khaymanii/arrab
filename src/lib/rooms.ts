@@ -115,7 +115,6 @@ export const STAGE_LABELS = {
 } as const;
 
 export const NAV_LINKS = [
-  { label: "Studio", href: "/" },
   { label: "Technology", href: "/technology" },
   { label: "Fashion", href: "/fashion" },
   { label: "Music", href: "/music" },

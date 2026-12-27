@@ -2,7 +2,13 @@ import type { MediaRef } from "@/lib/content/schema";
 import { isDirectAudio, isDirectVideo } from "@/lib/embeds";
 import { cn } from "@/lib/utils";
 
-export function MediaGallery({ items, className }: { items: MediaRef[]; className?: string }) {
+export function MediaGallery({
+  items,
+  className,
+}: {
+  items: MediaRef[];
+  className?: string;
+}) {
   if (items.length === 0) return null;
 
   return (
@@ -10,7 +16,10 @@ export function MediaGallery({ items, className }: { items: MediaRef[]; classNam
       {items.map((item, index) => (
         <figure
           key={`${item.url}-${index}`}
-          className={cn("border border-line bg-paper-2", items.length === 1 && "sm:col-span-2")}
+          className={cn(
+            "border border-line bg-paper-2",
+            items.length === 1 && "sm:col-span-2",
+          )}
         >
           {item.kind === "video" || isDirectVideo(item.url) ? (
             <video
@@ -33,7 +42,7 @@ export function MediaGallery({ items, className }: { items: MediaRef[]; classNam
               src={item.url}
               alt={item.alt}
               loading="lazy"
-              className="aspect-[4/3] w-full object-cover"
+              className="aspect-4/3 w-full object-cover"
             />
           )}
           {item.caption || item.alt ? (
@@ -53,7 +62,8 @@ export function AudioBlock({ src, title }: { src: string; title: string }) {
       <div className="border border-dashed border-line bg-paper-2/50 p-5">
         <p className="eyebrow-sm text-signal">Audio preview forthcoming</p>
         <p className="mt-2 text-sm text-ink-3">
-          The audio for {title} is still in the studio. It will be added here when it is ready.
+          The audio for {title} is still in the studio. It will be added here
+          when it is ready.
         </p>
       </div>
     );

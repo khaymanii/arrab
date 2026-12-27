@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
       "An independent creative technology studio exploring ideas across technology, fashion and music.",
     start_url: "/",
     display: "standalone",
-    background_color: "#f1eee6",
-    theme_color: "#f1eee6",
+    background_color: "#ffffff",
+    theme_color: "#ffffff",
     icons: [
       {
         src: "/icon.svg",

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
 
+import { ThemeToggle } from "@/components/theme/ThemeToggle";
 import { cn } from "@/lib/utils";
 
 const NAV = [
@@ -109,7 +110,8 @@ export function AdminShell({
               <span className="font-serif text-2xl leading-none">{studioName}</span>
               <span className="font-mono text-[0.5rem] uppercase tracking-[0.18em] text-ink-3">Desk</span>
             </Link>
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-3">
+              <ThemeToggle />
               <Link href="/" target="_blank" className="font-mono text-[0.55rem] uppercase tracking-[0.12em] text-ink-3">
                 Site ↗
               </Link>
