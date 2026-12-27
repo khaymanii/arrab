@@ -8,8 +8,8 @@ export default async function NotFound() {
   const profile = await getProfile();
 
   return (
-    <>
-      <Header profile={profile} />
+    <div className="pb-[calc(4.25rem+env(safe-area-inset-bottom))] lg:pb-0">
+      <Header />
       <main id="main-content" className="page-enter">
         <div className="wrap py-20 sm:py-28">
           <div className="flex items-baseline justify-between border-b border-line pb-4">
@@ -48,6 +48,6 @@ export default async function NotFound() {
         </div>
       </main>
       <Footer profile={profile} />
-    </>
+    </div>
   );
 }

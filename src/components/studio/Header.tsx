@@ -2,13 +2,10 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
 
-import type { StudioProfile } from "@/lib/content/schema";
-import { ARCHIVE_LINKS, NAV_LINKS } from "@/lib/rooms";
-import { cn } from "@/lib/utils";
 import { ThemeToggle } from "@/components/theme/ThemeToggle";
+import { NAV_LINKS } from "@/lib/rooms";
+import { cn } from "@/lib/utils";
 
 function isActive(pathname: string, href: string): boolean {
   if (href === "/") return pathname === "/";
@@ -35,51 +32,110 @@ function SearchIcon({ className }: { className?: string }) {
   );
 }
 
-function ArrowUpRight({ className }: { className?: string }) {
+function NavIcon({ href, className }: { href: string; className?: string }) {
+  const shared = {
+    viewBox: "0 0 20 20",
+    fill: "none",
+    "aria-hidden": true,
+    className,
+    stroke: "currentColor",
+    strokeWidth: 1.5,
+    strokeLinecap: "round" as const,
+    strokeLinejoin: "round" as const,
+  };
+
+  switch (href) {
+    case "/technology":
+      return (
+        <svg {...shared}>
+          <rect x="6" y="6" width="8" height="8" rx="1.2" />
+          <path d="M8 3.2v2.8M12 3.2v2.8M8 14v2.8M12 14v2.8M3.2 8H6M3.2 12H6M14 8h2.8M14 12h2.8" />
+        </svg>
+      );
+    case "/fashion":
+      return (
+        <svg {...shared}>
+          <path d="M10 7.2a1.8 1.8 0 1 1 1.8 1.8c-.6 0-1 .4-1 1v.6" />
+          <path d="M10 10.6 4.1 14.2c-.8.5-.4 1.4.5 1.4h10.8c.9 0 1.3-.9.5-1.4L10 10.6Z" />
+        </svg>
+      );
+    case "/music":
+      return (
+        <svg {...shared}>
+          <path d="M8 13.4V5.3l7-1.6v7.5" />
+          <circle cx="6.2" cy="13.4" r="1.8" />
+          <circle cx="13.2" cy="11.2" r="1.8" />
+        </svg>
+      );
+    case "/archive":
+      return (
+        <svg {...shared}>
+          <path d="M3.5 7 10 3.8 16.5 7 10 10.2 3.5 7Z" />
+          <path d="M3.5 10.2 10 13.4l6.5-3.2" />
+          <path d="M3.5 13.4 10 16.6l6.5-3.2" />
+        </svg>
+      );
+    default:
+      return (
+        <svg {...shared}>
+          <circle cx="10" cy="7" r="2.7" />
+          <path d="M4.6 16.4a5.4 5.4 0 0 1 10.8 0" />
+        </svg>
+      );
+  }
+}
+
+function MobileTabBar({ pathname }: { pathname: string }) {
   return (
-    <svg
-      viewBox="0 0 16 16"
-      fill="none"
-      aria-hidden="true"
-      className={className}
+    <nav
+      aria-label="Mobile primary"
+      className="fixed inset-x-0 bottom-0 z-60 border-t border-line bg-paper/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md lg:hidden"
     >
-      <path
-        d="M4 12L12 4M12 4H5.5M12 4V10.5"
-        stroke="currentColor"
-        strokeWidth="1.3"
-      />
-    </svg>
+      <ul className="grid h-16 grid-cols-5">
+        {NAV_LINKS.map((link) => {
+          const active = isActive(pathname, link.href);
+          return (
+            <li key={link.href} className="min-w-0">
+              <Link
+                href={link.href}
+                aria-current={active ? "page" : undefined}
+                className={cn(
+                  "group relative flex h-full flex-col items-center justify-center gap-1 px-0.5 font-mono text-[0.52rem] uppercase leading-none tracking-[0.03em] transition-colors sm:text-[0.58rem]",
+                  active ? "text-ink" : "text-ink-3 hover:text-ink",
+                )}
+              >
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    "absolute left-1/2 top-0 h-0.5 w-8 -translate-x-1/2 rounded-full transition-all duration-300",
+                    active ? "bg-signal opacity-100" : "opacity-0",
+                  )}
+                />
+                <span
+                  className={cn(
+                    "flex h-7 w-11 items-center justify-center rounded-full transition-colors duration-300",
+                    active
+                      ? "bg-highlight text-black"
+                      : "bg-transparent group-hover:bg-paper-2",
+                  )}
+                >
+                  <NavIcon
+                    href={link.href}
+                    className="h-[17px] w-[17px] shrink-0"
+                  />
+                </span>
+                <span className="max-w-full truncate">{link.label}</span>
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
   );
 }
 
-export function Header({ profile }: { profile: StudioProfile }) {
+export function Header() {
   const pathname = usePathname();
-  // Tying the open state to the current route means navigation closes the
-  // overlay without an effect or a cascading render.
-  const [openPath, setOpenPath] = useState<string | null>(null);
-  const open = openPath === pathname;
-  const closeRef = useRef<HTMLButtonElement>(null);
-  const triggerRef = useRef<HTMLButtonElement>(null);
-
-  useEffect(() => {
-    if (!open) return;
-    const previous = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    closeRef.current?.focus();
-
-    function onKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") {
-        setOpenPath(null);
-        triggerRef.current?.focus();
-      }
-    }
-
-    window.addEventListener("keydown", onKeyDown);
-    return () => {
-      document.body.style.overflow = previous;
-      window.removeEventListener("keydown", onKeyDown);
-    };
-  }, [open]);
 
   return (
     <>
@@ -134,166 +190,11 @@ export function Header({ profile }: { profile: StudioProfile }) {
             >
               <SearchIcon className="h-4.25 w-4.25" />
             </Link>
-
-            <button
-              ref={triggerRef}
-              type="button"
-              onClick={() => setOpenPath(pathname)}
-              className="flex h-9 items-center gap-2 border border-line px-3 text-ink transition-colors hover:border-ink hover:bg-ink hover:text-paper lg:hidden"
-              aria-expanded={open}
-              aria-controls="studio-menu"
-              aria-label="Open menu"
-            >
-              <span className="flex w-4 flex-col gap-0.75" aria-hidden="true">
-                <span className="h-px w-full bg-current" />
-                <span className="h-px w-full bg-current" />
-                <span className="h-px w-2/3 bg-current" />
-              </span>
-              <span className="eyebrow-sm hidden xs:block">Menu</span>
-            </button>
           </div>
         </div>
       </header>
 
-      <AnimatePresence>
-        {open ? (
-          <motion.div
-            id="studio-menu"
-            role="dialog"
-            aria-modal="true"
-            aria-label="Studio menu"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.28 }}
-            className="fixed inset-0 z-70 overflow-y-auto bg-paper"
-            onClick={(event) => {
-              if ((event.target as HTMLElement).closest("a")) setOpenPath(null);
-            }}
-          >
-            <div className="wrap flex h-16 items-center justify-between border-b border-line">
-              <span className="flex items-center gap-2.5">
-                <span className="text-[1.15rem] font-semibold leading-none tracking-[-0.055em]">
-                  arrab
-                </span>
-              </span>
-              <button
-                ref={closeRef}
-                type="button"
-                onClick={() => {
-                  setOpenPath(null);
-                  triggerRef.current?.focus();
-                }}
-                className="flex h-9 items-center gap-2 border border-line px-3 transition-colors hover:border-ink hover:bg-ink hover:text-paper"
-              >
-                <span className="eyebrow-sm">Close</span>
-                <svg
-                  viewBox="0 0 16 16"
-                  className="h-3.5 w-3.5"
-                  fill="none"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M3 3l10 10M13 3L3 13"
-                    stroke="currentColor"
-                    strokeWidth="1.3"
-                  />
-                </svg>
-              </button>
-            </div>
-
-            <div className="wrap grid gap-12 py-10 sm:py-14 lg:grid-cols-[1.4fr_1fr]">
-              <nav aria-label="Mobile primary">
-                <ul>
-                  {NAV_LINKS.map((link, index) => {
-                    const active = isActive(pathname, link.href);
-                    return (
-                      <motion.li
-                        key={link.href}
-                        initial={{ opacity: 0, y: 14 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{
-                          delay: 0.05 + index * 0.035,
-                          duration: 0.4,
-                        }}
-                        className="border-b border-line"
-                      >
-                        <Link
-                          href={link.href}
-                          className="group flex items-baseline justify-between gap-4 py-3"
-                          aria-current={active ? "page" : undefined}
-                        >
-                          <span
-                            className={cn(
-                              "display text-[2.4rem] leading-none transition-colors group-hover:text-signal sm:text-[3.2rem]",
-                              active && "text-signal",
-                            )}
-                          >
-                            {link.label}
-                          </span>
-                          <span className="eyebrow-sm text-ink-3">
-                            0{index + 1}
-                          </span>
-                        </Link>
-                      </motion.li>
-                    );
-                  })}
-                </ul>
-              </nav>
-
-              <motion.div
-                initial={{ opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.22, duration: 0.4 }}
-                className="flex flex-col justify-between gap-10"
-              >
-                <div>
-                  <p className="eyebrow text-ink-3">The archive</p>
-                  <ul className="mt-4 space-y-4">
-                    {ARCHIVE_LINKS.map((link) => (
-                      <li key={link.href}>
-                        <Link
-                          href={link.href}
-                          className="group flex items-start justify-between gap-4"
-                        >
-                          <span>
-                            <span className="block text-[1.05rem] font-medium transition-colors group-hover:text-signal">
-                              {link.label}
-                            </span>
-                            <span className="mt-0.5 block text-[0.8rem] text-ink-3">
-                              {link.description}
-                            </span>
-                          </span>
-                          <ArrowUpRight className="mt-1 h-3.5 w-3.5 shrink-0 text-ink-3 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="border-t border-line pt-6">
-                  <p className="eyebrow text-ink-3">Studio</p>
-                  <a
-                    href={`mailto:${profile.email}`}
-                    className="mt-2 block text-[0.95rem] underline decoration-signal decoration-1 underline-offset-4"
-                  >
-                    {profile.email}
-                  </a>
-                  <p className="mt-2 max-w-xs text-[0.8rem] leading-relaxed text-ink-3">
-                    {profile.availability}
-                  </p>
-                  <Link
-                    href="/search"
-                    className="eyebrow-sm mt-6 inline-flex items-center gap-2 text-ink"
-                  >
-                    <SearchIcon className="h-3.5 w-3.5" /> Search the archive
-                  </Link>
-                </div>
-              </motion.div>
-            </div>
-          </motion.div>
-        ) : null}
-      </AnimatePresence>
+      <MobileTabBar pathname={pathname} />
     </>
   );
 }
